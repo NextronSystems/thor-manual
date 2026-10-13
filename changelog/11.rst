@@ -73,8 +73,12 @@ THOR 11.0
       - A license can now be passed base64-encoded via the THOR_LICENSE environment variable
     * - Feature
       - Thunderstorm now provides an endpoint to list the loaded signatures (``/api/signatures``)
+    * - Feature
+      - New HTML report viewer with a redesigned UI; the log is embedded into a single self-contained HTML file and rendered in the browser
     * - Change
-      - Default log format is now JSON instead of text. The old text format can still be generated using ``--text``.
+      - THOR now scans with multiple threads by default: unless ``--threads`` is set explicitly, the number of threads is derived from the configured CPU limit (``--cpu-limit``), so that the number of used CPU cores roughly matches the limit. With the default CPU limit of 70%, THOR uses 70% of the available cores, rounded up (e.g. 12 out of 16 cores on a 16-core system and 14 out of 20 cores on a 20-core system). Previously, THOR scanned single-threaded unless ``--threads`` was set. Note that multithreaded scans use more memory.
+    * - Change
+      - Default log format is now JSON instead of text. The old text format can still be generated using --text.
     * - Change
       - JSON log files now use the ``.jsonl`` extension
     * - Change
@@ -82,15 +86,19 @@ THOR 11.0
     * - Change
       - Thunderstorm is now shipped as a separate binary that uses THOR under the hood (instead of being started via ``thor --thunderstorm``). It can be found at ``tools/thunderstorm`` in the THOR package for Linux; it is no longer included in the Windows and macOS packages.
     * - Change
+      - Thunderstorm now uses the new JSON version 3 output in its responses.
+    * - Change
       - 32-bit builds have been removed; THOR and THOR Util are now 64-bit only
     * - Change
       - The Action feature has been removed. The ``--action_command``, ``--action_args`` and ``--action_level`` flags are still accepted for backwards compatibility, but no longer have any effect. Users should migrate to plugins (see https://github.com/NextronSystems/thor-plugin).
     * - Change
-      - Bifrost feature has been removed (it was already deprecated).
+      - Bifrost feature has been removed (it was already deprecated; users should migrate to Bifrost 2).
     * - Change
       - The score thresholds for notices, warnings and alerts are no longer configurable. The ``--notice``, ``--warning`` and ``--alert`` flags are deprecated and no longer have any effect. Use ``--min`` to set the minimum score of reported findings.
     * - Change
       - The default file size limit was raised from 30 MB to 64 MB; ``--file-size-limit 0`` now scans files of any size
+    * - Change
+      - The log size limit (``--log-size-limit``, previously a fixed 64 MB) now defaults to 200 MB; THOR switches to reduced logging 4 MB before the limit and stops the scan when it is exceeded
     * - Change
       - ``directory-excludes.cfg`` has been renamed to ``path-excludes.cfg`` (the old name is still read)
     * - Change
@@ -100,12 +108,26 @@ THOR 11.0
     * - Change
       - THOR Remote upload directory now defaults to ``C:\Program Files\Thor-Remote\Temp``; as before, it can be changed with ``--remote-dir``
     * - Change
-      - Update to Golang v1.26
+      - Update to Golang v1.27.4
     * - Change
       - Update to OpenSSL v3.5.4
-    * - Feature
-      - New ``--wsl`` flag to enable scanning of WSL filesystems on Windows
     * - Change
-      - THOR Util was updated to 2.0.0
+      - Update to YARA v4.6.0 (with memory access fix bb037aa)
     * - Change
-      - THOR Lite can now use ``--image_file``
+      - THOR Util``s ``--sigdev`` flag has been renamed to ``--signatures-preview``
+    * - Change
+      - The audit trail log now also contains THOR audit messages and follows the schema in https://github.com/NextronSystems/jsonlog; it is now compressed with zstd instead of gzip and respects ``--encryption-key`` and ``--no-personal-data``
+    * - Change
+      - custom signatures now must be placed in the correct subfolders, i.e. YARA rules in custom-signatures/yara. Rules placed directly in custom-signatures won't be loaded.
+    * - Change
+      - Soft mode (``--soft``) now lowers the CPU limit to 50% (previously 70%) unless ``--cpu-limit`` is set, and the thread count to 1 unless ``--threads`` is set
+    * - Change
+      - Soft mode (``--soft``) can no longer be combined with ``--no-resource-check``
+    * - Change
+      - ``--cpu-limit`` default value has been lowered from 95% to 70%
+    * - Change
+      - Cobalt Strike Beacon Scanning is now disabled by default in all scan modes; enable it with the new ``--cobaltstrike-beacons`` flag
+    * - Change
+      - ``--lookback`` now applies to all modules that support it by default; ``--lookback-module`` restricts it to specific modules; ``--lookback-global`` is deprecated
+    * - Change
+      - Fast mode (``--fast``) now scans Windows event logs, limited to the last 3 days
