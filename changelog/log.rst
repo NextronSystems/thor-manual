@@ -3,6 +3,24 @@ Changelog
 
 This chapter lists the changes for THOR 10.7.
 
+THOR 10.7.34
+~~~~~~~~~~~~
+
+.. list-table::
+    :header-rows: 1
+    :widths: 15, 85
+
+    * - Type
+      - Description
+    * - Change
+      - Update to YARA v4.6.0 with memory access fix bb037aa
+    * - Change
+      - '--print-signatures' creates a JSON log file if a non-empty --jsonfile is set
+    * - Bugfix
+      - THOR now prints an info message when the maximum recursion depth is reached within an archive
+    * - Bugfix
+      - Fixed an issue where THOR took a long time to scan CAB files
+
 THOR 10.7.33
 ~~~~~~~~~~~~
 
