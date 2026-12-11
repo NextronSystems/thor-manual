@@ -316,7 +316,7 @@ Scan Modes
            Enables several flags that speed up checks by disabling less critical forensic modules. Prioritizes speed over depth.
 
            This includes:
-             - Skip Windows Event Logs
+             - Analyze only Windows event log entries from the last 3 days
              - Do not analyze the firewall configuration
              - Do not analyze user profiles
              - Do not analyze log files
@@ -399,7 +399,7 @@ Scan Modes
 
            Scan only those elements that have changed since the last scan.
 
-           Dynamically sets --lookback for each module based on the last scan time and enables --lookback-global.
+           Dynamically sets --lookback for each module based on the last scan time.
 
            This reduces the scan scope to only modified files, registry keys, and other elements.
 
@@ -417,6 +417,10 @@ Scan Modes
 
            Limit scanning to data modified in the last N days, ignoring older logs and files.
 
+           By default, this applies to all modules that support it.
+
+           Use --lookback-module to restrict it to specific modules.
+
            Set it to 0 to remove any time restriction.
 
            .. warning::
@@ -430,26 +434,6 @@ Scan Modes
            See also:
              --lookback-module
              --delta
-
---lookback-global
-
-           Extend lookback filtering to all modules that support it, ensuring uniform analysis across all modules.
-
-           By default, lookback applies only to the Eventlog module.
-
-
-           This flag is only meaningful if a lookback is active, i.e. if --lookback or --fast is also used.
-
-           .. warning::
-              May miss elements if timestamps have been manipulated (e.g. timestomping).
-
-           Alias:
-             --global-lookback
-
-
-           See also:
-             --lookback
-             --lookback-module
 
 --lookback-aptdirs
 
@@ -465,13 +449,10 @@ Scan Modes
 
 --lookback-module <module1,module2,...>
 
-           Apply selective lookback filtering based on module.
+           Apply --lookback only to the given modules instead of all modules that support it.
 
            .. warning::
               May miss elements if timestamps have been manipulated (e.g. timestomping).
-
-           Default:
-             [Eventlog]
 
            Alias:
              --lookback-modules
@@ -479,6 +460,10 @@ Scan Modes
            **Example**::
 
               --lookback-module Filescan
+
+
+           See also:
+             --lookback
 
 --lab
 
@@ -774,7 +759,7 @@ Special Scan Modes
 
            In this scan mode, THOR runs only the DeepDive module on this file.
 
-           It cannot be combined with other scan modes such as --dropzone, --http-server, or --collector-only, nor with --collector, --path, or --module for modules other than DeepDive. THOR exits with an error in that case.
+           It cannot be combined with other scan modes such as --dropzone, --http-server, or --collector-only, nor with --collector, --path or --module.
 
            It can be combined with --lab to scan the dump file with the lab mode settings.
 
