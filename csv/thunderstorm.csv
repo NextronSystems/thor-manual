@@ -1,11 +1,14 @@
 Parameter;Values;Function
-**--thor-binary**;path to executable;Specify the location of the THOR binary that is used for scanning samples (default is the binary from the same package)
-**--host**;ip address;IP address that the Thunderstorm server should bind to (default ``127.0.0.1``)
-**--port**;port number;TCP port that the Thunderstorm server should bind to (default ``8080``)
-**--cert**;.crt location;TLS certificate that the Thunderstorm server should use. If left empty, TLS is not used
-**--key**;.key location;Private key for the TLS certificate that the Thunderstorm server should use. Required if ``--cert`` is specified
-**--upload-dir**;directory;Path to a directory where THOR drops malicious files (see ``--store-samples-score``).
-**--store-samples-score**;score;All samples with at least this score will be stored permanently in the folder specified with ``--upload-dir``.
-**--result-cache-size**;number of results;Size of the cache that is used to store results of asynchronous requests temporarily. If set to 0, the cache is disabled and asynchronous results are not stored. (default ``10000``)
-**--queue-warn-size**;number of samples;Thunderstorm will issue a warning when the queue for asynchronous requests exceeds this value (this indicates more data influx than Thunderstorm can handle)
-**--vfs-dir**;path;Thunderstorm will create a per-host directory structure under this path that contains all stored samples (see ``--store-samples-score``) in the subpaths as they existed on the original hosts.
+**--thor-location**;directory;THOR installation that Thunderstorm uses to scan the samples (default is the THOR installation that contains the Thunderstorm binary)
+**--host**;ip address;IP address on which Thunderstorm listens (default ``127.0.0.1``). To accept samples from other hosts, use ``0.0.0.0``
+**--port**;port number;TCP port on which Thunderstorm listens (default ``8080``)
+**--cert**;.crt location;TLS certificate for Thunderstorm. If this flag is empty, Thunderstorm does not use TLS
+**--key**;.key location;Private key for the TLS certificate. This flag is necessary with ``--cert``
+**--upload-dir**;directory;Directory for the samples that Thunderstorm keeps (refer to ``--store-samples-score``). If there is no directory, Thunderstorm makes it (default ``/tmp/thunderstorm-uploads``)
+**--queue-storage**;directory;Directory for the samples in the queue. When Thunderstorm stops, the samples in the queue stay in this directory. Use an absolute path (default ``.persisted-uploads`` in the working directory)
+**--store-samples-score**;score;Thunderstorm keeps all samples with this score or a higher score in the directory of ``--upload-dir`` (default ``200``: Thunderstorm does not keep samples)
+**--result-cache-size**;number of results;Size of the cache for the results of asynchronous requests. If the value is 0, Thunderstorm does not keep asynchronous results (default ``250000``)
+**--queue-warn-size**;number of samples;Thunderstorm shows a warning when the queue for asynchronous requests contains more samples than this value. This shows that Thunderstorm gets more samples than it can scan (default ``50000``)
+**--vfs-dir**;path;Thunderstorm makes a directory structure for each host in this path. This structure contains all kept samples (refer to ``--store-samples-score``) in the paths of the source hosts
+**--signature-update-interval**;hours;Interval in hours for the automatic signature update. Thunderstorm then restarts THOR to load the new signatures (default ``24``, ``0`` disables the update)
+**--debug**;;Show debug messages
