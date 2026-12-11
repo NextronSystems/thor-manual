@@ -84,82 +84,107 @@ Simply visit the service URL, e.g.: :samp:`http://my-server:8080/`
 Server Installer Script for Linux
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A script that simplifies installation on Linux systems is available in
-our GitHub repository:
+Our GitHub repository contains a script that installs Thunderstorm as a
+systemd service on Linux:
 
 `thunderstorm-installer.sh <https://github.com/NextronSystems/nextron-helper-scripts/blob/master/thunderstorm/thunderstorm-installer.sh>`_
 
-Installing a full THOR Thunderstorm server requires only two steps:
+To install a THOR Thunderstorm server, do these steps:
 
-1. Download and place a THOR Service license file in the current working
-   directory
+#. Put a THOR Service license file in the current working directory.
+#. Download the installer script:
 
-2. Run the following command:
+   .. code-block:: console
 
-.. code-block:: console
+      nextron@unix:~$ wget https://raw.githubusercontent.com/NextronSystems/nextron-helper-scripts/master/thunderstorm/thunderstorm-installer.sh
+      nextron@unix:~$ chmod +x thunderstorm-installer.sh
 
-   nextron@unix:~$ wget -O - https://raw.githubusercontent.com/NextronSystems/nextron-helper-scripts/master/thunderstorm/thunderstorm-installer.sh | bash
+#. Start the installer script:
+
+   .. code-block:: console
+
+      nextron@unix:~$ sudo ./thunderstorm-installer.sh
 
 .. warning::
-   Please inspect scripts from the internet before executing them!
+   Scripts from the internet can cause damage to your system. Examine
+   the script before you start it.
 
-The installer script handles the remaining steps automatically. It also
-supports an ``uninstall`` flag to remove all files and folders from the
-system after a proof-of-concept.
+The installer script installs THOR 11 in ``/opt/nextron/thunderstorm``
+and adds the service ``thor-thunderstorm``. The service starts the
+``tools/thunderstorm`` binary. By default, Thunderstorm listens on port
+8080 on all network interfaces. Use the parameter ``uninstall`` to
+remove all components after a proof of concept.
 
-.. figure:: ../images/image9.png
-   :alt: Thunderstorm Service Installer
+.. list-table::
+   :header-rows: 1
+   :widths: 40, 60
 
-   Thunderstorm Service Installer
+   * - Component
+     - Path
+   * - Configuration (Thunderstorm and THOR flags)
+     - ``/etc/thunderstorm/thunderstorm.conf``
+   * - THOR, signatures, and license
+     - ``/opt/nextron/thunderstorm``
+   * - Uploaded samples and queue
+     - ``/var/lib/thunderstorm``
+   * - Scan results
+     - ``/var/log/thunderstorm``
+   * - Service log
+     - ``journalctl -u thor-thunderstorm``
 
-After the installation, the configuration file is located in
-``/etc/thunderstorm``.
+For THOR 10.7, use the scripts in the ``thor10`` folder of the
+repository. The scripts for THOR 11 and the scripts for THOR 10.7
+examine the THOR version in ``/opt/nextron/thunderstorm``. If the
+version is not correct, the script stops with an error message.
 
-The log file of the service can be found in ``/var/log/thunderstorm``.
+For more information, refer to the
+`THOR Thunderstorm Setup Guide <https://thor-thunderstorm-setup-guide.nextron-systems.com/en/latest/>`_.
 
 Thunderstorm Update
 ^^^^^^^^^^^^^^^^^^^
 
-The Thunderstorm service is updated in the same way as THOR. Use
-``thor-util update`` to update signatures or ``thor-util upgrade`` to
-update binaries and signatures. The service must be stopped during the
-update.
+Thunderstorm updates the signatures automatically at intervals of 24
+hours (refer to ``--signature-update-interval``). Thunderstorm then
+restarts THOR to load the new signatures. During this restart,
+Thunderstorm keeps the queue.
 
-Update signatures:
+Thunderstorm uses ``thor-util`` for the update. ``thor-util`` uses the
+license in the THOR directory. The Thunderstorm user must have write
+access to the THOR directory.
+
+To update the signatures manually, enter:
 
 .. code-block:: console
 
    nextron@unix:~$ thor-util update
 
-Upgrade signatures:
+To upgrade THOR and the signatures, stop the service. Then enter:
 
 .. code-block:: console
 
    nextron@unix:~$ thor-util upgrade
 
-See the `THOR Util Manual <https://thor-util-manual.nextron-systems.com/en/latest/>`_
-for details on how to use these functions.
+For more information about these functions, refer to the
+`THOR Util Manual <https://thor-util-manual.nextron-systems.com/en/latest/>`_.
 
 Thunderstorm Update Script
 """"""""""""""""""""""""""
 
-The Linux installer script automatically places an updater script in the
-server system's ``PATH``.
+The Linux installer script installs the update script
+``thunderstorm-update`` in ``/usr/local/sbin``.
 
-`Thunderstorm helper scripts <https://github.com/NextronSystems/nextron-helper-scripts/tree/master/thunderstorm>`_
-
-Update binaries and signatures:
+To update the signatures and reload the service, enter:
 
 .. code-block:: console
 
-   nextron@unix:~$ thunderstorm-update
+   nextron@unix:~$ sudo thunderstorm-update
 
-Stop service, update binaries and signatures, restart
-service:
+To stop the service, upgrade THOR and the signatures, and start the
+service again, enter:
 
 .. code-block:: console
 
-   nextron@unix:~$ thunderstorm-update full
+   nextron@unix:~$ sudo thunderstorm-update full
 
 Source Identification
 ^^^^^^^^^^^^^^^^^^^^^
@@ -215,7 +240,7 @@ batch submission speed is the priority.
 In asynchronous mode, the Thunderstorm service keeps submitted samples
 in an on-disk queue and scans them as resources become available. The
 number of queued files can be queried through the status endpoint
-``/api/status`` and viewed on the landing page of the web GUI.
+``/api/status`` and viewed on the status page (``http://<host>:8080/``).
 
 SSL/TLS
 ^^^^^^^

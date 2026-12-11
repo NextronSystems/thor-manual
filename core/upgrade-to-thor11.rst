@@ -243,6 +243,21 @@ THOR Thunderstorm is no longer started from a normal THOR binary but
 has its own binary that you can find in ``tools/thunderstorm``. It is only available on Linux. See :ref:`deployment/thunderstorm:Thunderstorm Deployment` for
 more information.
 
+Thunderstorm Service on Linux
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Thunderstorm service of THOR 10 does not operate with THOR 11. Do
+not use ``thor-util upgrade`` to change a THOR 10 Thunderstorm service
+to THOR 11. Use these steps:
+
+#. Make a copy of the THOR 10 configuration
+   ``/etc/thunderstorm/thunderstorm.yml``.
+#. Remove THOR 10 with the THOR 10.7 installer script
+   (``thor10/thunderstorm-installer.sh uninstall``).
+#. Install THOR 11 with the THOR 11 installer script. Refer to
+   :ref:`deployment/thunderstorm:server installer script for linux`.
+#. Write your settings in ``/etc/thunderstorm/thunderstorm.conf``.
+
 Changed Thunderstorm Responses
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
