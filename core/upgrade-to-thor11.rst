@@ -289,7 +289,8 @@ single-threaded. Therefore, THOR 11 scans will likely be faster, but use
 more CPU.
 
 By default, THOR will leave at least 30% of the CPU for other processes.
-You can change this, if necessary, using the ``--cpu-limit`` flag.
+You can change this, if necessary, using the ``--cpu-limit`` flag, see
+:ref:`scanning/using-thor:CPU Limit`
 
 Changed Help Options
 --------------------

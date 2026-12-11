@@ -187,8 +187,8 @@ match.
 CPU Limit
 ---------
 
-Because the behavior of ``--cpu-limit`` can be confusing at first, it is
-explained in more detail here.
+This section is an addition to the documentation about ``--cpu-limit``
+in :ref:`core/flags:Resource Options` .
 
 This argument accepts an integer (default ``70``, minimum ``15``) that represents the
 maximum CPU load at which THOR will actively scan. The value is
