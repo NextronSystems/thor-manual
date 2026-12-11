@@ -281,6 +281,17 @@ The ``memory-limit`` setting defines how much physical memory must
 remain free. It does not reserve memory for THOR or limit THOR to the
 specified amount.
 
+CPU Usage Changes
+-----------------
+
+THOR 11 is multi-threaded by default, unlike THOR 10 which was by default
+single-threaded. Therefore, THOR 11 scans will likely be faster, but use
+more CPU.
+
+By default, THOR will leave at least 30% of the CPU for other processes.
+You can change this, if necessary, using the ``--cpu-limit`` flag, see
+:ref:`scanning/using-thor:CPU Limit`
+
 Changed Help Options
 --------------------
 
