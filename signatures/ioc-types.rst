@@ -109,9 +109,9 @@ Mutex or Event IOCs are applied to:
  - Encountered mutexes and events
  - Process handles
 
-You can set a scope by using ``Global\\`` or ``BaseNamedObjects\\`` as
-a prefix. If you do not specify a prefix, the expression is applied to
-all scopes.
+You can set a scope by using ``Global\\`` or ``\\BaseNamedObjects\\``
+as a prefix. If you do not specify a prefix, the expression is applied
+to all scopes.
 
 Unlike most other IOCs, which use a "contains" match, plain-text mutex
 or event IOCs are matched as "equals".

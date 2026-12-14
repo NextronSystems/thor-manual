@@ -103,7 +103,7 @@ The following observables and operators are supported.
   * **LIKE**
   * **MATCHES**
 
-* ``win-registry-key:values.modified_time`` with
+* ``win-registry-key:modified`` with
 
   * **<**
   * **<=**

@@ -161,12 +161,12 @@ your Management Center.
    Downloads > Download Token Configuration
 
 THOR can retrieve an appropriate license at scan start using the
-built-in ``--management-center-host`` and ``--management-center-token``
+built-in ``--management-center`` and ``--management-center-token``
 parameters.
 
 .. code-block:: doscon
 
-   C:\temp\thor>thor64.exe --management-center-host mgmt-center.internal --management-center-token OCU92GW1CyOJLzaHkGrim1v2O0_ZkHPu0A
+   C:\temp\thor>thor64.exe --management-center mgmt-center.internal --management-center-token OCU92GW1CyOJLzaHkGrim1v2O0_ZkHPu0A
 
 If everything works as expected, you will see an INFO-level message in
 the output similar to the following:
