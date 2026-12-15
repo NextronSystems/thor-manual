@@ -66,8 +66,6 @@ THOR 11.0
     * - Feature
       - New flags ``--exclude-process``, ``--exclude-eventlog`` and ``--exclude-registry-key`` to exclude processes, event logs and registry keys
     * - Feature
-      - New ``--score-info`` flag that prints findings above the specified score as Info messages; it complements ``--score-notice``, ``--score-warning`` and ``--score-alert`` (previously ``--notice``, ``--warning`` and ``--alert``)
-    * - Feature
       - New ``--list-deepscan-criteria`` flag for displaying information on which files are analyzed with YARA rules
     * - Feature
       - Remote logging with ``--remote-log`` now supports HTTP(S) URLs as targets (e.g. ``--remote-log https://logserver.example.net``)
@@ -90,7 +88,7 @@ THOR 11.0
     * - Change
       - Bifrost feature has been removed (it was already deprecated).
     * - Change
-      - ``--min`` has been deprecated. Use ``--score-notice`` instead.
+      - The score thresholds for notices, warnings and alerts are no longer configurable. The ``--notice``, ``--warning`` and ``--alert`` flags are deprecated and no longer have any effect. Use ``--min`` to set the minimum score of reported findings.
     * - Change
       - The default file size limit was raised from 30 MB to 64 MB; ``--file-size-limit 0`` now scans files of any size
     * - Change

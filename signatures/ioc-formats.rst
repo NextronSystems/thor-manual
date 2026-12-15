@@ -222,7 +222,7 @@ Domain IOCs use one of the following formats:
    # Description
    <domain/IP/CIDR>;score
 
-If no score is specified, the score defaults to ``100``.
+If no score is specified, the score defaults to ``75``.
 
 .. code-block:: text
    :caption: custom-c2-domains.txt
@@ -247,7 +247,7 @@ The score is always set to ``70``.
 
 .. code-block:: text
    :linenos:
-   :caption: custom-mutex-iocs.txt
+   :caption: custom-handles-iocs.txt
 
    Global\\mymaliciousmutex;Operation Fallout – RAT Mutex
    Global\\WMI_CONNECTION_RECV;Flame Event https://bit.ly/2KjUTuP

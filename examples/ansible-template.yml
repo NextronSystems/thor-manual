@@ -19,12 +19,12 @@
 
     - name: Make THOR executable
       file:
-        path: /mnt/temp_ram/thor-x64
+        path: /mnt/temp_ram/thor-linux-64
         mode: "0555"
         state: file
 
     - name: Execute THOR
-      command: /mnt/temp_ram/thor-x64 --text /mnt/temp_ram/thor.txt
+      command: /mnt/temp_ram/thor-linux-64 --text /mnt/temp_ram/thor.txt
       args:
         creates: /mnt/temp_ram/thor.html
 

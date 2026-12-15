@@ -154,8 +154,8 @@ partition, for example ``C:\Windows\SysWow64``.
 
 The default location of that file is:
 
-* Windows: ``C:\ProgramData\thor\thor10.db``
-* Linux/macOS: ``/var/lib/thor/thor10.db``
+* Windows: ``C:\ProgramData\thor\thor.db``
+* Linux/macOS: ``/var/lib/thor/thor.db``
 
 Please provide that file in the following situations:
 

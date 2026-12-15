@@ -28,12 +28,10 @@ Follow these steps to complete your first THOR scan:
    placed the license file or files
 3. Start the appropriate THOR binary:
 
-   a. ``thor64.exe`` on 64-bit Windows systems
-   b. ``thor.exe`` on 32-bit Windows systems
-   c. ``thor-linux-64`` on x86-64 Linux systems
-   d. ``thor-linux`` on i386 Linux systems
-   e. ``thor-macos`` on macOS
-   f. ``thor-aix`` on AIX
+   a. ``thor64.exe`` on Windows
+   b. ``thor-linux-64`` on Linux
+   c. ``thor-macosx`` on macOS
+   d. ``thor-aix`` on AIX
 
 4. Wait for the scan to complete. Depending on the system, this can
    take between 20 and 180 minutes
@@ -236,12 +234,13 @@ completes. This happens under the following conditions:
 1. If available physical memory drops below ``50 MB`` (can be
    customized with ``--memory-limit``)
 
-2. | If more than ``60 MB`` of log data have been written to disk or
+2. | If more than ``200 MB`` of log data have been written to disk or
    | syslog (can be customized with ``--log-size-limit``)
-   | In this case, THOR switches to "reduced-logging" mode, in which it
-   | transmits only "Notices, Warnings and Alerts". After another
-   | ``4 MB`` of log data, THOR terminates itself to prevent log
-   | flooding caused by a large number of false positives.
+   | ``4 MB`` before this limit is reached, THOR switches to
+   | "reduced-logging" mode, in which it transmits only "Notices,
+   | Warnings, Alerts and Errors". When the limit is exceeded, THOR
+   | terminates itself to prevent log flooding caused by a large number
+   | of false positives.
 
 If scans terminate repeatedly, check what is causing the performance
 issues or choose times with less workload, for example at night or on

@@ -497,13 +497,13 @@ operating system and whether THOR runs as administrator or root:
    :widths: 50, 50
 
    * - Windows (as administrator)
-     - **C:\\ProgramData\\thor\\thor10.db**
+     - **C:\\ProgramData\\thor\\thor.db**
    * - Windows (not as administrator)
-     - **%LOCALAPPDATA%\\thor\\thor10.db**
+     - **%LOCALAPPDATA%\\thor\\thor.db**
    * - Unix (as administrator)
-     - **/var/lib/thor/thor10.db**
+     - **/var/lib/thor/thor.db**
    * - Unix (not as administrator)
-     - **~/.local/state/thor/thor10.db**
+     - **~/.local/state/thor/thor.db**
 
 You can disable THOR DB and all related features with the
 ``--exclude-component ThorDB`` flag.
@@ -534,7 +534,7 @@ The THOR DB related command line options are:
    * - **--exclude-component ThorDB**
      - Disables THOR DB completely. All related features will be disabled as well.
    * - **--thordb-path [string]**
-     - Allows to define a location of the THOR database file. File names or path names are allowed. If a path is given, the database file ``thor10.db`` will be created in the directory. Environment variables are expanded.
+     - Defines the path of the THOR database. The path must include the filename. Environment variables are expanded.
    * - **--resume-scan**
      - Resumes a previous scan (if scan state information is still available and the exact same command line arguments are used)
    * - **--resume-only**
