@@ -465,8 +465,12 @@ THOR 11 supports plugins. They can assist a THOR scan in several ways:
 * Extending THOR output in custom, user-defined ways
 
 Plugins must be placed in the ``plugins`` folder in the THOR directory.
-For details on how to write a plugin, required components, limitations,
-and examples, refer to https://github.com/NextronSystems/thor-plugin.
+
+To write your own plugin, start with the
+`THOR plugin guide <https://thor-plugins.github.io>`__. It explains how
+plugins work, walks you through a first plugin and lists existing plugins.
+For the full interface, see the
+`thor-plugin repository <https://github.com/NextronSystems/thor-plugin>`__.
 
 To disable all plugins, use ``--no-plugins``.
 
