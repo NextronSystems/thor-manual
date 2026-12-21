@@ -3,6 +3,24 @@ Changelog
 
 This chapter lists the changes for THOR 10.7.
 
+THOR 10.7.35
+~~~~~~~~~~~~
+
+.. list-table::
+    :header-rows: 1
+    :widths: 15, 85
+
+    * - Type
+      - Description
+    * - Change
+      - Update THOR 10.7.34 changelog with missing entry about process excludes
+    * - Change
+      - License list in THOR packages now provides proper URLs for all packages
+    * - Bugfix
+      - Fix a THOR Util issue where download would fail on macOS
+    * - Bugfix
+      - Fix an issue where driver paths from Amcaches used / instead of \
+
 THOR 10.7.34
 ~~~~~~~~~~~~
 
@@ -12,6 +30,8 @@ THOR 10.7.34
 
     * - Type
       - Description
+    * - Change
+      - Update built-in process excludes
     * - Change
       - Update to YARA v4.6.0 with memory access fix bb037aa
     * - Change
