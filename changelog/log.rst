@@ -3,6 +3,18 @@ Changelog
 
 This chapter lists the changes for THOR 10.7.
 
+THOR 10.7.36
+~~~~~~~~~~~~
+
+.. list-table::
+    :header-rows: 1
+    :widths: 15, 85
+
+    * - Type
+      - Description
+    * - Bugfix
+      - Fixed a problem where THOR would abort the scan on a Windows Enterprise multi-session host with a license issued by management center
+
 THOR 10.7.35
 ~~~~~~~~~~~~
 
